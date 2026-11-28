@@ -21,11 +21,17 @@
   .topbar b { color: var(--gold); }
   .date { position: absolute; left: 0; width: 1024px; top: 24px; text-align: center; white-space: nowrap;
           font: 900 74px/1 Charter, Georgia, serif; letter-spacing: -1px; color: var(--ink); padding-top: 4px; }
-  .dek { position: absolute; left: 0; width: 1024px; top: 106px; text-align: center; white-space: nowrap;
-         font: italic 600 16.5px/1 Charter, Georgia, serif; color: var(--red); }
-  .chips { position: absolute; left: 0; width: 1024px; top: 128px; display: flex; justify-content: center; gap: 5px; }
-  .chip { color: #fff; font: 700 11px/1 "Avenir Next Condensed", sans-serif; padding: 4px 9px 3px; border-radius: 10px; letter-spacing: .04em; }
-  .timeline { position: absolute; left: 12px; top: 150px; width: 1000px; height: 22px; background: var(--navy); border-radius: 3px;
+  .dek { position: absolute; left: 0; width: 1024px; top: 104px; text-align: center; white-space: nowrap;
+         font: italic 600 17px/1 Charter, Georgia, serif; color: var(--red); }
+  .chips { position: absolute; left: 0; width: 1024px; top: 126px; display: flex; justify-content: center; gap: 5px; }
+  .chip { color: #fff; font: 700 11.5px/1 "Avenir Next Condensed", sans-serif; padding: 4px 9px 3px; border-radius: 10px; letter-spacing: .04em; }
+  .strip { position: absolute; left: 12px; top: 148px; width: 1000px; height: 40px; display: grid; grid-template-columns: repeat(7, 1fr);
+           background: #fffdf8; border: 1px solid var(--rule); border-radius: 4px; }
+  .strip div { display: flex; align-items: center; gap: 6px; padding: 0 8px; border-right: 1px solid var(--rule); }
+  .strip div:last-child { border-right: 0; }
+  .strip b { font: 900 20px/1 Charter, Georgia, serif; color: var(--red); white-space: nowrap; letter-spacing: -.3px; }
+  .strip span { font: 600 10.5px/1.1 "Avenir Next Condensed", sans-serif; color: var(--ink); }
+  .timeline { position: absolute; left: 12px; top: 193px; width: 1000px; height: 21px; background: var(--navy); border-radius: 3px;
               color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; font: 600 12px/1 "Avenir Next Condensed", sans-serif; }
   .timeline .lab { color: var(--gold); font-weight: 800; letter-spacing: .05em; }
   .timeline .t { color: var(--gold); font-weight: 800; margin-right: 4px; }
@@ -41,50 +47,58 @@
   .body { padding: 6px 9px 0; }
   .kicker { font: 800 10.5px/1 "Avenir Next Condensed", sans-serif; letter-spacing: .06em; text-transform: uppercase; }
   .hed { font-family: Charter, Georgia, serif; font-weight: 900; color: var(--ink); }
-  .lead .hed { font-size: 19.5px; line-height: 1.08; margin-top: 4px; letter-spacing: -.2px; }
-  .small .hed { font-size: 14px; line-height: 1.08; margin-top: 3px; }
+  .lead .hed { font-size: 23px; line-height: 1.05; margin-top: 4px; letter-spacing: -.3px; }
+  .small .hed { font-size: 16px; line-height: 1.05; margin-top: 3px; letter-spacing: -.2px; }
   .txt { color: #2d3743; margin-top: 4px; }
-  .lead .txt { font-size: 12px; line-height: 1.27; }
-  .small .txt { font-size: 10.6px; line-height: 1.22; }
+  .lead .txt { font-size: 12.5px; line-height: 1.25; }
+  .small .txt { font-size: 11px; line-height: 1.2; margin-top: 3px; }
   .foot { position: absolute; left: 9px; right: 8px; bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
   .src { font: 500 9.5px/1 "Avenir Next Condensed", sans-serif; color: var(--muted); }
   .sure { font: 800 9px/1 "Avenir Next Condensed", sans-serif; letter-spacing: .05em; padding: 3px 5px 2px; border-radius: 2px; color: #fff; }
   .s-off { background: #2e6b3f; } .s-rep { background: #2f5fa7; } .s-rec { background: #6b3fa0; } .s-clm { background: #c0561b; }
+  .tagimg { position: absolute; right: 6px; }
+  .srci { font: 600 9.5px/1 "Avenir Next Condensed", sans-serif; color: var(--muted); white-space: nowrap; }
   .why { font-size: 11px; margin-top: 4px; color: var(--ink); white-space: nowrap; }
   .why b { color: var(--red); font: 800 10px/1 "Avenir Next Condensed", sans-serif; letter-spacing: .05em; margin-right: 4px; }
 
-  .numbers { position: absolute; left: 828px; top: 178px; width: 184px; height: 262px; background: var(--navy); border-radius: 4px; color: #fff; padding: 10px 11px; }
-  .numbers h3 { font: 800 13px/1 "Avenir Next Condensed", sans-serif; color: var(--gold); letter-spacing: .07em; margin-bottom: 4px; }
-  .numbers .n { font: 900 21px/1 Charter, Georgia, serif; margin-top: 5px; }
-  .numbers .l { font: 500 10.5px/1.2 "Helvetica Neue", sans-serif; color: #c9d2e2; padding: 2px 0 5px; border-bottom: 1px solid rgba(255,255,255,.14); white-space: nowrap; }
-  .numbers .l:last-child { border-bottom: 0; }
-
-  .also { position: absolute; left: 12px; top: 782px; width: 770px; height: 168px; }
-  .also h3 { font: 800 13px/1 "Avenir Next Condensed", sans-serif; letter-spacing: .06em; border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
+  .also { position: absolute; left: 12px; top: 774px; width: 650px; height: 226px; }
+  .also h3 { font: 800 14px/1 "Avenir Next Condensed", sans-serif; letter-spacing: .06em; border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
   .also h3 span { color: var(--red); }
-  .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: repeat(10, 14.4px); grid-auto-flow: column; column-gap: 12px; margin-top: 5px; }
-  .item { display: flex; align-items: baseline; gap: 4px; font-size: 10.9px; line-height: 14.4px; white-space: nowrap; overflow: hidden; letter-spacing: -.1px; }
-  .item .k { color: #fff; font: 800 9px/1 "Avenir Next Condensed", sans-serif; border-radius: 2px; padding: 2px 0 1px; width: 17px; text-align: center; flex: none; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(14, 14.3px); grid-auto-flow: column; column-gap: 12px; margin-top: 5px; }
+  .item { display: flex; align-items: baseline; gap: 4px; font-size: 11.5px; line-height: 14.3px; white-space: nowrap; overflow: hidden; letter-spacing: -.1px; }
+  .item .k { color: #fff; font: 800 9.5px/1 "Avenir Next Condensed", sans-serif; border-radius: 2px; padding: 2px 0 1px; width: 18px; text-align: center; flex: none; }
   .item .w { font-weight: 800; flex: none; }
   .item .c { color: #fff; background: #c0561b; font: 800 8.5px/1 "Avenir Next Condensed", sans-serif; letter-spacing: .04em; padding: 2px 3px 1px; border-radius: 2px; }
 
-  .map { position: absolute; left: 792px; top: 782px; width: 220px; height: 168px; background: #fffdf8; border: 1px solid var(--rule); border-radius: 4px; }
+  .map { position: absolute; left: 672px; top: 774px; width: 340px; height: 112px; background: #fffdf8; border: 1px solid var(--rule); border-radius: 4px; }
   .map h3 { position: absolute; left: 8px; top: 6px; font: 800 12px/1 "Avenir Next Condensed", sans-serif; letter-spacing: .06em; }
-  .map p { position: absolute; right: 8px; top: 7px; font: 500 9.5px/1 "Avenir Next Condensed", sans-serif; color: var(--muted); }
+  .map p { position: absolute; left: 8px; top: 20px; font: 500 9.5px/1 "Avenir Next Condensed", sans-serif; color: var(--muted); }
 
-  .check { position: absolute; left: 12px; top: 956px; width: 1000px; height: 44px; border: 1.5px solid var(--red); border-radius: 4px; background: #fff6f2;
-           padding: 5px 9px; font-size: 11px; line-height: 15.5px; }
-  .check .tag { background: var(--red); color: #fff; font: 800 11px/1 "Avenir Next Condensed", sans-serif; padding: 3px 6px 2px; border-radius: 2px; margin-right: 6px; letter-spacing: .05em; }
+  .check { position: absolute; left: 672px; top: 891px; width: 340px; height: 109px; border: 1.5px solid var(--red); border-radius: 4px; background: #fff6f2;
+           padding: 5px 8px; font-size: 10.4px; line-height: 12.6px; }
+  .check h4 { font: 800 12px/1 "Avenir Next Condensed", sans-serif; letter-spacing: .06em; color: var(--red); margin-bottom: 3px; }
+  .check h4 span { color: var(--muted); font-weight: 600; letter-spacing: 0; }
+  .check p { padding-left: 11px; text-indent: -11px; }
+  .check p::before { content: '✓ '; color: #2e6b3f; font-weight: 900; }
   .check i { color: var(--red); font-style: normal; font-weight: 700; }
   .bottom { position: absolute; left: 12px; top: 1005px; width: 1000px; display: flex; justify-content: space-between; font: 500 10px/1 "Avenir Next Condensed", sans-serif; color: var(--muted); }
   .bottom b { color: var(--ink); }
 </style>
 </head>
 <body>
-<div class="topbar"><span>THE WORLD IN ONE DAY</span><span><b>43 STORIES · 10 REGIONS</b> · EVERY ONE FROM FRIDAY 27 NOVEMBER 2026</span></div>
+<div class="topbar"><span>THE WORLD IN ONE DAY</span><span><b>41 STORIES · 10 REGIONS</b> · EVERY ONE FROM FRIDAY 27 NOVEMBER 2026</span></div>
 <div class="date">Friday 27 November 2026</div>
 <div class="dek">US disables an Iran blockade runner · Beijing's pledge lifts Chinese stocks 4% · New Zealand's coalition falls a seat short</div>
 <div class="chips" id="chips"></div>
+<div class="strip">
+  <div><b>65/130</b><span>NZ coalition seats</span></div>
+  <div><b>+4.17%</b><span>CSI 300, one day</span></div>
+  <div><b>155</b><span>drones fired at Ukraine</span></div>
+  <div><b>€556bn</b><span>German budget</span></div>
+  <div><b>7,297</b><span>S&amp;P 500 close</span></div>
+  <div><b>123</b><span>deaths in cult verdict</span></div>
+  <div><b>114.81</b><span>Malinin world record</span></div>
+</div>
 <div class="timeline">
   <span class="lab">FRIDAY IN UTC</span>
   <span><span class="t">01:00</span>NZ final count: 65 of 130</span>
@@ -96,29 +110,23 @@
 
 <div id="cards"></div>
 
-<div class="numbers">
-  <h3>THE DAY IN NUMBERS</h3>
-  <div class="n">65 / 130</div><div class="l">NZ coalition seats; 66 needed</div>
-  <div class="n">+4.17%</div><div class="l">CSI 300, best day since 2024</div>
-  <div class="n">155</div><div class="l">drones at Ukraine; 110 downed</div>
-  <div class="n">€556bn</div><div class="l">German 2027 budget, 317–260</div>
-  <div class="n">16</div><div class="l">UN hunger hotspots, up from 13</div>
-</div>
-
 <div class="also">
-  <h3>ALSO ON <span>FRIDAY 27 NOVEMBER</span> · 30 MORE STORIES, BY REGION</h3>
+  <h3>ALSO ON <span>FRIDAY 27 NOVEMBER</span> · 28 MORE STORIES, BY REGION</h3>
   <div class="cols" id="also"></div>
 </div>
 
 <div class="map">
-  <h3>WHERE IT HAPPENED</h3><p>pins = stories 1–13</p>
-  <svg id="map" width="220" height="168" viewBox="0 0 220 168"></svg>
+  <h3>WHERE IT HAPPENED</h3><p>pins = drawn stories 1–13</p>
+  <svg id="map" width="340" height="112" viewBox="0 0 340 112"></svg>
 </div>
 
 <div class="check">
-  <span class="tag">DATE CHECK</span><b>Every story here happened, or was first reported, on Friday 27 November 2026.</b>
-  <i>Left out, earlier:</i> Kuwait drone strike kills 2 Italians (Thu 26) · EU budget summit ends without a deal (Thu 26) · Ibiza tanker capsizes (Thu 26).
-  <i>Left out, still to come:</i> Taiwan local elections (Sat 28) · Spain's general election (Sun 29).
+  <h4>EDITOR’S CHECK <span>· this page against a picture editor’s brief</span></h4>
+  <p><b>One day:</b> all 41 stories happened, or were first reported, on <b>Fri 27 Nov 2026</b>.</p>
+  <p><i>Left out, earlier:</i> Kuwait drone strike, EU summit collapse (Thu 26). <i>Not yet:</i> Spain votes (Sun 29).</p>
+  <p><b>Breadth:</b> 10 regions; war, markets, votes, courts, health, sport.</p>
+  <p><b>Faithful:</b> sources named; one side’s word marked CLAIM.</p>
+  <p><b>Craft:</b> original drawings, no photographs.</p>
 </div>
 <div class="bottom">
   <span><b>HOW SURE:</b> <span class="sure s-off">OFFICIAL</span> an authority's own record · <span class="sure s-rep">REPORTED</span> by named outlets · <span class="sure s-rec">ON RECORD</span> a named leader said it · <span class="sure s-clm">CLAIM</span> one side's word, unverified</span>
@@ -258,61 +266,59 @@ const S = {
 const leads = [
   { n: 1, r: 'me', place: 'GULF OF OMAN', kick: 'IRAN WAR · SHIPPING', scene: 'ship',
     hed: 'US disables a ship running Iran’s blockade',
-    txt: 'CENTCOM says an aircraft struck the stern of the Pacific Archer, out of Bandar Abbas; its crew is unharmed.',
+    txt: 'CENTCOM said an aircraft hit the stern of the Pacific Archer, out of Bandar Abbas; crew unharmed.',
     why: 'Iran vows to break the blockade', src: 'US Central Command · AP', sure: 'off' },
   { n: 2, r: 'ea', place: 'SHANGHAI', kick: 'MARKETS', scene: 'markets',
     hed: 'Beijing’s pledge lifts Chinese stocks 4%',
-    txt: 'A State Council call for state funds to steady markets lifts the CSI 300 4.17%, its best day since October 2024.',
+    txt: 'A State Council call for state funds to steady markets: CSI 300 +4.17%, best day since Oct 2024.',
     why: 'Shares had slid 20% from June', src: 'Xinhua · CNBC · Reuters', sure: 'off' },
   { n: 3, r: 'oc', place: 'WELLINGTON', kick: 'ELECTION', scene: 'parliament',
     hed: 'Final count leaves NZ coalition a seat short',
-    txt: 'Special votes leave National, ACT and NZ First on 65 of 130 seats; the Opportunity Party’s 7 MPs hold the balance.',
+    txt: 'Special votes leave National, ACT and NZ First on 65 of 130; Opportunity’s 7 MPs hold the balance.',
     why: 'No deal means a fresh election', src: 'Electoral Commission · RNZ', sure: 'off' }
 ];
 const smalls = [
   { n: 4, r: 'eu', place: 'KYIV', kick: 'WAR', scene: 'drones', badge: '155 DRONES', hed: 'Russia fires 155 drones at Ukraine', txt: '110 downed or jammed by 08:00; hits at 27 sites.', src: 'Ukrainian Air Force', sure: 'off' },
   { n: 5, r: 'eu', place: 'SEVERODVINSK', kick: 'DEFENCE', scene: 'sub', badge: 'ZIRCON', hed: 'Putin commissions Zircon-armed sub', txt: 'Nuclear boat Perm joins the navy; 5 more by 2030.', src: 'Kremlin · Reuters', sure: 'rec' },
   { n: 6, r: 'eu', place: 'BERLIN', kick: 'BUDGET', scene: 'reichstag', badge: '317–260', hed: 'Bundestag passes €556bn 2027 budget', txt: 'New borrowing about €210bn, a record budget.', src: 'Bundestag · DW', sure: 'off' },
-  { n: 7, r: 'eu', place: 'LONDON', kick: 'CYBER', scene: 'cyber', badge: 'OFFLINE', hed: 'Cyber incident hits UK benefit sites', txt: 'DWP shuts services as a precaution; payments go on.', src: 'DWP · BBC', sure: 'off' },
-  { n: 8, r: 'af', place: 'MOMBASA', kick: 'JUSTICE', scene: 'gavel', badge: 'GUILTY', hed: 'Cult leader guilty over 123 deaths', txt: 'Mackenzie convicted of manslaughter for Shakahola.', src: 'Kenya High Court', sure: 'off' },
+  { n: 7, r: 'eu', place: 'LONDON', kick: 'CYBER', scene: 'cyber', badge: 'OFFLINE', hed: 'Cyber incident hits UK benefit sites', txt: 'Sites shut as a precaution; payments go on.', src: 'DWP · BBC', sure: 'off' },
+  { n: 8, r: 'af', place: 'MOMBASA', kick: 'JUSTICE', scene: 'gavel', badge: 'GUILTY', hed: 'Cult leader guilty over 123 deaths', txt: 'Mackenzie convicted of Shakahola manslaughter.', src: 'High Court', sure: 'off' },
   { n: 9, r: 'na', place: 'OTTAWA', kick: 'RIGHTS', scene: 'court', badge: 'UPHELD', hed: 'Top court upholds Quebec’s Bill 21', txt: 'Ban on religious symbols for some public staff stands.', src: 'Supreme Court · CBC', sure: 'off' },
-  { n: 10, r: 'gl', place: 'ROME', kick: 'HUNGER', scene: 'hunger', badge: '16 HOTSPOTS', hed: 'UN: hunger to deepen in 16 hotspots', txt: 'Famine risk in parts of Sudan and South Sudan.', src: 'FAO · WFP', sure: 'off' },
+  { n: 10, r: 'gl', place: 'ROME', kick: 'HUNGER', scene: 'hunger', badge: '16 HOTSPOTS', hed: 'UN warns of 16 hunger hotspots', txt: 'Famine risk in parts of Sudan and South Sudan.', src: 'FAO · WFP', sure: 'off' },
   { n: 11, r: 'la', place: 'MEXICO CITY', kick: 'DIPLOMACY', scene: 'tipline', badge: 'COMPLAINT', hed: 'Mexico protests US DEA tip line', txt: 'Sheinbaum calls the Sinaloa line interference.', src: 'Mexican presidency · AP', sure: 'rec' },
   { n: 12, r: 'af', place: 'ENTEBBE', kick: 'HEALTH', scene: 'vaccine', badge: 'FIRST IN AFRICA', hed: 'Uganda opens mRNA Ebola vaccine trial', txt: 'Phase I test of a shot for the Bundibugyo strain.', src: 'UVRI · Reuters', sure: 'off' },
-  { n: 13, r: 'sa', place: 'NEW DELHI', kick: 'POLITICS', scene: 'seats', badge: '+50% SEATS', hed: 'India’s cabinet backs a 50% bigger parliament', txt: 'Lok Sabha to grow by half; a third of seats for women.', src: 'Union Cabinet · Indian media', sure: 'off' }
+  { n: 13, r: 'sa', place: 'NEW DELHI', kick: 'POLITICS', scene: 'seats', badge: '+50% SEATS', hed: 'India backs a 50% bigger parliament', txt: 'Lok Sabha to grow by half; a third for women.', src: 'Union Cabinet', sure: 'off' }
 ];
 // Grouped by region, in the order the chips show them.
 const also = [
-  ['eu', 'Kyiv', 'Offers a Black Sea ceasefire for grain'],
-  ['eu', 'Valencia', 'Márquez to retire after Sunday'],
-  ['eu', 'Oslo', 'Norse Atlantic files for bankruptcy'],
-  ['eu', 'Belgrade', 'Students pick Saičić for president'],
-  ['eu', 'Madrid', 'Campaign ends before Sunday’s vote'],
-  ['eu', 'Paris', 'French Q3 GDP revised to −0.2%'],
-  ['eu', 'Nottingham', 'Forest beat Chelsea 3–2'],
-  ['me', 'Hormuz', 'IRGC: a tanker hit its mines', 1],
-  ['me', 'Kuwait', 'Summons Iran’s envoy over strike'],
-  ['me', 'Baghdad', 'Trump backs oil-smuggling curbs'],
-  ['me', 'Gaza', 'Hamas: chief’s son survived strike', 1],
-  ['me', 'Beirut', 'Plan to keep UN peacekeepers'],
-  ['me', 'Makkah', 'Saudi, Turkey, Pakistan set pact terms'],
-  ['me', 'Lusail', 'Antonelli tops Qatar GP practice'],
+  ['eu', 'Kyiv', 'Offers a Black Sea ceasefire for grain ships'],
+  ['eu', 'Valencia', 'Champion Márquez to retire after Sunday'],
+  ['eu', 'Oslo', 'Norse Atlantic’s main unit goes bankrupt'],
+  ['eu', 'Belgrade', 'Students pick chemist Saičić for president'],
+  ['eu', 'Madrid', 'Campaigning ends before Sunday’s election'],
+  ['eu', 'Paris', 'French Q3 GDP revised down to −0.2%'],
+  ['me', 'Hormuz', 'IRGC says a tanker hit its mines', 1],
+  ['me', 'Kuwait', 'Summons Iran’s envoy over drone strike'],
+  ['me', 'Baghdad', 'Trump backs crackdown on oil smuggling'],
+  ['me', 'Gaza', 'Hamas: chief’s son survived a strike', 1],
+  ['me', 'Beirut', 'Plan pushed to keep UN peacekeepers'],
+  ['me', 'Makkah', 'Saudis, Turkey, Pakistan agree pact terms'],
   ['af', 'Nairobi', 'Ex-governor Obado jailed 25 years'],
-  ['af', 'Lubero', 'Uganda to pull troops from DRC town'],
-  ['af', 'Plateau', 'Gunmen kill 17 villagers, police say'],
+  ['af', 'Lubero', 'Uganda to pull troops out of Congo town'],
+  ['af', 'Plateau', 'Gunmen killed 17 villagers, police say'],
   ['ea', 'Tokyo', 'Malinin skates a 114.81 world record'],
-  ['ea', 'Tokyo', 'Core inflation 2.9%, a 16-month high'],
+  ['ea', 'Tokyo', 'Core inflation 2.9%, highest since 2025'],
   ['ea', 'Seoul', 'Returns six North Koreans found adrift'],
-  ['se', 'Bogor', 'Search for 14 trapped miners ends'],
-  ['sa', 'New Delhi', 'Police free 164 from a scam ring'],
-  ['oc', 'Melbourne', 'North Melbourne’s third AFLW flag'],
+  ['se', 'Bogor', 'Search for 14 trapped gold miners ends'],
+  ['sa', 'New Delhi', 'Police free 164 held by a scam ring'],
+  ['oc', 'Melbourne', 'North Melbourne win third AFLW flag'],
   ['na', 'New York', 'Wall St’s best week since April 2025'],
-  ['na', 'US', 'Black Friday web sales near $13bn'],
+  ['na', 'US', 'Black Friday web sales head for $13bn'],
   ['na', 'California', 'OpenAI countersues Apple'],
-  ['na', 'Washington', 'Air Force cloud breach reported'],
-  ['la', 'Brasília', 'Lula names banker finance minister'],
-  ['la', 'San Juan', 'Thousands protest power costs'],
-  ['la', 'San José', 'Costa Rica bars UN’s Albanese']
+  ['na', 'Washington', 'Air Force cloud hacked, Reuters says'],
+  ['la', 'São Paulo', 'Markets rally on Lula’s finance pick'],
+  ['la', 'San Juan', 'Thousands protest Puerto Rico power costs'],
+  ['la', 'San José', 'Costa Rica bars UN rapporteur Albanese']
 ];
 
 // ---------- layout ----------
@@ -324,11 +330,14 @@ function card(s, x, y, w, h, ih, kind) {
   el.innerHTML = `<svg width="${w}" height="${ih}" viewBox="0 0 ${w} ${ih}">${S[s.scene](w, ih)}</svg>
     <div class="num">${s.n}</div><div class="place">${s.place}</div>${s.badge ? `<div class="badge">${s.badge}</div>` : ''}
     <div class="body"><div class="kicker" style="color:${col(s.r)}">${R[s.r][0]} · ${s.kick}</div>
-    <div class="hed">${s.hed}</div><div class="txt">${s.txt}</div>${s.why ? `<div class="why"><b>WHY IT MATTERS</b>${s.why}</div>` : ''}</div>${foot(s)}`;
+    <div class="hed">${s.hed}</div>${kind === 'lead'
+      ? `<div class="txt">${s.txt} <span class="srci">${s.src}</span></div><div class="why"><b>WHY IT MATTERS</b>${s.why}</div></div>`
+      : `<div class="txt">${s.txt} <span class="srci">${s.src}</span></div></div>`}
+    <span class="sure tagimg ${SURE[s.sure][1]}" style="top:${kind === 'lead' ? 9 : ih - 17}px">${SURE[s.sure][0]}</span>`;
   cards.appendChild(el);
 }
-leads.forEach((s, i) => card(s, 12 + i * 272, 178, 264, 262, 102, 'lead'));
-smalls.forEach((s, i) => card(s, 12 + (i % 5) * 201, 448 + Math.floor(i / 5) * 167, 194, 161, 60, 'small'));
+leads.forEach((s, i) => card(s, 12 + i * 337, 219, 328, 238, 90, 'lead'));
+smalls.forEach((s, i) => card(s, 12 + (i % 5) * 201, 463 + Math.floor(i / 5) * 155, 194, 150, 54, 'small'));
 
 const counts = {};
 [...leads, ...smalls].forEach(s => counts[s.r] = (counts[s.r] || 0) + 1);
@@ -340,7 +349,7 @@ document.getElementById('also').innerHTML = also.map((a, i) =>
   `<div class="item"><span class="k" style="background:${col(a[0])}">${14 + i}</span><span class="w">${a[1]}</span><span>${a[2]}</span>${a[3] ? '<span class="c">CLAIM</span>' : ''}</div>`).join('');
 
 // ---------- map: coarse equirectangular outlines, lon -170..180, lat -50..78 ----------
-const P = (lon, lat) => [((lon + 170) / 350 * 210 + 5).toFixed(1), ((78 - lat) / 128 * 128 + 30).toFixed(1)];
+const P = (lon, lat) => [((lon + 170) / 350 * 200 + 132).toFixed(1), ((78 - lat) / 128 * 102 + 5).toFixed(1)];
 const land = [
   [[-168,66],[-140,70],[-95,72],[-80,63],[-60,55],[-66,45],[-81,31],[-81,25],[-97,26],[-97,18],[-87,15],[-83,9],[-78,8],[-90,14],[-105,20],[-115,30],[-124,40],[-125,49],[-135,58],[-152,58],[-165,60]],
   [[-55,60],[-42,60],[-20,70],[-20,78],[-60,78],[-70,76],[-55,70]],

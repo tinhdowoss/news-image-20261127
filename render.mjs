@@ -24,8 +24,13 @@ await page.evaluate(() => document.fonts.ready);
 const overflow = await page.evaluate(() => [...document.querySelectorAll('.hed, .txt, .item, .why, .numbers .l')]
   .filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent.slice(0, 60)));
 const cardsOver = await page.evaluate(() => [...document.querySelectorAll('.card')].filter(c => {
-  const body = c.querySelector('.body').getBoundingClientRect(), foot = c.querySelector('.foot').getBoundingClientRect();
-  return body.bottom > foot.top - 2; }).map(c => c.querySelector('.hed').textContent));
+  // Text must end above the footer (leads) or inside the card (small cards carry no footer).
+  const body = c.querySelector('.body').getBoundingClientRect(), foot = c.querySelector('.foot');
+  const limit = foot ? foot.getBoundingClientRect().top - 2 : c.getBoundingClientRect().bottom - 4;
+  return body.bottom > limit; }).map(c => c.querySelector('.hed').textContent));
+const boxes = await page.evaluate(() => ['.also', '.check'].filter(sel => {
+  const e = document.querySelector(sel); return e.scrollHeight > e.clientHeight + 1; }));
+if (boxes.length) console.log('BOX OVERFLOW:', boxes);
 
 await page.screenshot({ path: out, type: 'png' });
 await browser.close();
