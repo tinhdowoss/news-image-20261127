@@ -16,8 +16,8 @@ that sums up the world's news of Friday 27 November 2026.
 - **Ten drawn stories:** Russia's 155-drone attack on Ukraine, Putin commissioning the Zircon-armed submarine Perm,
   Germany's €556bn 2027 budget, the UK DWP cyber incident, the Shakahola manslaughter verdict in Mombasa,
   Canada's Supreme Court upholding Bill 21, the FAO–WFP 16 hunger hotspots, Mexico's protest over the DEA tip line,
-  Uganda's mRNA Ebola trial and the IRGC's Hormuz mine claim.
-- **Twenty briefs**, a UTC timeline, the day in numbers, a map of the drawn stories, a date check that names what
+  Uganda's mRNA Ebola trial and India's cabinet backing a 50% bigger parliament.
+- **Thirty briefs** grouped by region (43 stories across 10 regions in all), a UTC timeline, the day in numbers, a map of the drawn stories, a date check that names what
   was left out because it happened on another day, and a "how sure" key (official, reported, on record, claim).
 
 ## Run

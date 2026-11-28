@@ -9,7 +9,7 @@
     --paper: #f7f2e8; --ink: #14202e; --navy: #13223f; --muted: #4d5866; --rule: #d9cfbd;
     --red: #b3261e; --gold: #e9b949;
     --eu: #2f5fa7; --me: #c0561b; --af: #2e7d4f; --ea: #b42d5a; --oc: #1f8a9a;
-    --na: #6b3fa0; --la: #b07d0c; --sa: #7a5c2e; --gl: #555f6d;
+    --na: #6b3fa0; --la: #b07d0c; --sa: #8a5a1e; --se: #0f7d6b; --gl: #555f6d;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1024px; height: 1024px; overflow: hidden; }
@@ -59,16 +59,16 @@
   .numbers .l { font: 500 10.5px/1.2 "Helvetica Neue", sans-serif; color: #c9d2e2; padding: 2px 0 5px; border-bottom: 1px solid rgba(255,255,255,.14); white-space: nowrap; }
   .numbers .l:last-child { border-bottom: 0; }
 
-  .also { position: absolute; left: 12px; top: 782px; width: 690px; height: 168px; }
+  .also { position: absolute; left: 12px; top: 782px; width: 770px; height: 168px; }
   .also h3 { font: 800 13px/1 "Avenir Next Condensed", sans-serif; letter-spacing: .06em; border-bottom: 2px solid var(--ink); padding-bottom: 4px; }
   .also h3 span { color: var(--red); }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(10, 14.6px); grid-auto-flow: column; column-gap: 16px; margin-top: 5px; }
-  .item { display: flex; align-items: baseline; gap: 5px; font-size: 11.4px; line-height: 14.6px; white-space: nowrap; overflow: hidden; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: repeat(10, 14.4px); grid-auto-flow: column; column-gap: 12px; margin-top: 5px; }
+  .item { display: flex; align-items: baseline; gap: 4px; font-size: 10.9px; line-height: 14.4px; white-space: nowrap; overflow: hidden; letter-spacing: -.1px; }
   .item .k { color: #fff; font: 800 9px/1 "Avenir Next Condensed", sans-serif; border-radius: 2px; padding: 2px 0 1px; width: 17px; text-align: center; flex: none; }
   .item .w { font-weight: 800; flex: none; }
   .item .c { color: #fff; background: #c0561b; font: 800 8.5px/1 "Avenir Next Condensed", sans-serif; letter-spacing: .04em; padding: 2px 3px 1px; border-radius: 2px; }
 
-  .map { position: absolute; left: 714px; top: 782px; width: 298px; height: 168px; background: #fffdf8; border: 1px solid var(--rule); border-radius: 4px; }
+  .map { position: absolute; left: 792px; top: 782px; width: 220px; height: 168px; background: #fffdf8; border: 1px solid var(--rule); border-radius: 4px; }
   .map h3 { position: absolute; left: 8px; top: 6px; font: 800 12px/1 "Avenir Next Condensed", sans-serif; letter-spacing: .06em; }
   .map p { position: absolute; right: 8px; top: 7px; font: 500 9.5px/1 "Avenir Next Condensed", sans-serif; color: var(--muted); }
 
@@ -81,7 +81,7 @@
 </style>
 </head>
 <body>
-<div class="topbar"><span>THE WORLD IN ONE DAY</span><span><b>33 STORIES · 9 REGIONS</b> · EVERY ONE FROM FRIDAY 27 NOVEMBER 2026</span></div>
+<div class="topbar"><span>THE WORLD IN ONE DAY</span><span><b>43 STORIES · 10 REGIONS</b> · EVERY ONE FROM FRIDAY 27 NOVEMBER 2026</span></div>
 <div class="date">Friday 27 November 2026</div>
 <div class="dek">US disables an Iran blockade runner · Beijing's pledge lifts Chinese stocks 4% · New Zealand's coalition falls a seat short</div>
 <div class="chips" id="chips"></div>
@@ -106,13 +106,13 @@
 </div>
 
 <div class="also">
-  <h3>ALSO ON <span>FRIDAY 27 NOVEMBER</span> · 20 MORE STORIES</h3>
+  <h3>ALSO ON <span>FRIDAY 27 NOVEMBER</span> · 30 MORE STORIES, BY REGION</h3>
   <div class="cols" id="also"></div>
 </div>
 
 <div class="map">
-  <h3>WHERE IT HAPPENED</h3><p>pins = drawn stories 1–13</p>
-  <svg id="map" width="298" height="168" viewBox="0 0 298 168"></svg>
+  <h3>WHERE IT HAPPENED</h3><p>pins = stories 1–13</p>
+  <svg id="map" width="220" height="168" viewBox="0 0 220 168"></svg>
 </div>
 
 <div class="check">
@@ -126,8 +126,8 @@
 </div>
 
 <script>
-const R = { eu: ['EUROPE', '--eu'], me: ['MIDDLE EAST', '--me'], af: ['AFRICA', '--af'], ea: ['EAST ASIA', '--ea'], oc: ['OCEANIA', '--oc'],
-            na: ['N. AMERICA', '--na'], la: ['LATIN AMERICA', '--la'], sa: ['SOUTH ASIA', '--sa'], gl: ['WORLD', '--gl'] };
+const R = { eu: ['EUROPE', '--eu'], me: ['MIDDLE EAST', '--me'], af: ['AFRICA', '--af'], ea: ['EAST ASIA', '--ea'], se: ['SE ASIA', '--se'],
+            sa: ['SOUTH ASIA', '--sa'], oc: ['OCEANIA', '--oc'], na: ['N. AMERICA', '--na'], la: ['LATIN AMERICA', '--la'], gl: ['WORLD', '--gl'] };
 const col = r => getComputedStyle(document.documentElement).getPropertyValue(R[r][1]).trim();
 const SURE = { off: ['OFFICIAL', 's-off'], rep: ['REPORTED', 's-rep'], rec: ['ON RECORD', 's-rec'], clm: ['CLAIM', 's-clm'] };
 const tag = (x, y, w, fill, text, color = '#fff', size = 10.5) =>
@@ -239,11 +239,19 @@ const S = {
     <g transform="translate(78 ${h-14}) rotate(-22)"><rect width="66" height="10" rx="2" fill="#fff" stroke="#6d8a7b"/><rect x="2" y="2" width="34" height="6" fill="#5bb3c9"/><rect x="66" y="3.5" width="18" height="3" fill="#8a96a3"/><rect x="-9" y="1" width="9" height="8" fill="#6d8a7b"/></g>
     <g transform="translate(${w-42} 34)"><rect width="32" height="6" fill="#111"/><rect y="6" width="32" height="6" fill="#f2c21b"/><rect y="12" width="32" height="6" fill="#d0453a"/><circle cx="16" cy="9" r="4" fill="#fff"/></g>`,
 
-  mine: (w, h) => `${sky(w, h, '#f2c9a0', '#f6e3cc')}<rect y="${h*0.62}" width="${w}" height="${h*0.38}" fill="#2d6a8a"/>
-    <path d="M24 ${h*0.62} L132 ${h*0.62} L124 ${h*0.62+12} L30 ${h*0.62+12} Z" fill="#7a2d22"/><rect x="104" y="${h*0.62-12}" width="20" height="12" fill="#e8e2d4"/>
-    <path d="M62 ${h*0.62} q-6 -14 6 -22" stroke="#4a4b50" stroke-width="10" fill="none" opacity=".7" stroke-linecap="round"/>
-    <path d="M48 ${h*0.62} l8 -14 l6 8 l8 -12 l6 11 l6 -6 l2 13 z" fill="#f39c12"/>
-    <g transform="translate(164 ${h*0.62+12})"><circle r="7" fill="#2b2f3a"/>${[0,45,90,135,180,225,270,315].map(a => `<rect x="-1.2" y="-11" width="2.4" height="5" fill="#2b2f3a" transform="rotate(${a})"/>`).join('')}</g>`
+  // New Delhi: a chamber of seats that grows by half, 543 -> about 815
+  seats: (w, h) => {
+    let s = '';
+    const arc = (cx, cy, rows, n0, color, r0) => { for (let r = 0; r < rows; r++) { const rad = r0 + r * 6, n = n0 + r * 3;
+      for (let i = 0; i < n; i++) { const a = Math.PI * (i + 0.5) / n; s += `<circle cx="${(cx + rad * Math.cos(a)).toFixed(1)}" cy="${(cy - rad * Math.sin(a)).toFixed(1)}" r="2.1" fill="${color}"/>`; } } };
+    arc(44, h - 8, 3, 7, '#8a96a3', 10);
+    arc(146, h - 8, 5, 9, '#e07b2a', 12);
+    return `${sky(w, h, '#f6e6cf', '#fbf3e6')}<rect y="${h-8}" width="${w}" height="8" fill="#c9b99a"/>${s}
+      <path d="M78 ${h-24} h18" stroke="#14202e" stroke-width="2.5"/><path d="M96 ${h-24} l-6 -4 v8 z" fill="#14202e"/>
+      <text x="44" y="${h-12}" text-anchor="middle" font-size="9" font-weight="900" fill="#14202e" font-family="Avenir Next Condensed">543</text>
+      <text x="146" y="${h-12}" text-anchor="middle" font-size="9" font-weight="900" fill="#14202e" font-family="Avenir Next Condensed">~815</text>
+      <g transform="translate(12 32)"><rect width="22" height="5" fill="#ff9933"/><rect y="5" width="22" height="5" fill="#fff"/><rect y="10" width="22" height="5" fill="#138808"/><circle cx="11" cy="7.5" r="1.8" fill="#000080"/></g>`;
+  }
 };
 
 // ---------- stories ----------
@@ -271,29 +279,40 @@ const smalls = [
   { n: 10, r: 'gl', place: 'ROME', kick: 'HUNGER', scene: 'hunger', badge: '16 HOTSPOTS', hed: 'UN: hunger to deepen in 16 hotspots', txt: 'Famine risk in parts of Sudan and South Sudan.', src: 'FAO · WFP', sure: 'off' },
   { n: 11, r: 'la', place: 'MEXICO CITY', kick: 'DIPLOMACY', scene: 'tipline', badge: 'COMPLAINT', hed: 'Mexico protests US DEA tip line', txt: 'Sheinbaum calls the Sinaloa line interference.', src: 'Mexican presidency · AP', sure: 'rec' },
   { n: 12, r: 'af', place: 'ENTEBBE', kick: 'HEALTH', scene: 'vaccine', badge: 'FIRST IN AFRICA', hed: 'Uganda opens mRNA Ebola vaccine trial', txt: 'Phase I test of a shot for the Bundibugyo strain.', src: 'UVRI · Reuters', sure: 'off' },
-  { n: 13, r: 'me', place: 'HORMUZ', kick: 'IRAN WAR', scene: 'mine', badge: 'IRGC CLAIM', hed: 'Iran says a tanker hit its Hormuz mines', txt: 'Unconfirmed; it says a second ship turned back.', src: 'IRGC via Xinhua', sure: 'clm' }
+  { n: 13, r: 'sa', place: 'NEW DELHI', kick: 'POLITICS', scene: 'seats', badge: '+50% SEATS', hed: 'India’s cabinet backs a 50% bigger parliament', txt: 'Lok Sabha to grow by half; a third of seats for women.', src: 'Union Cabinet · Indian media', sure: 'off' }
 ];
+// Grouped by region, in the order the chips show them.
 const also = [
-  ['na', 'New York', 'Wall St caps its best week since April 2025'],
-  ['eu', 'Kyiv', 'Offers a Black Sea ceasefire to protect grain'],
-  ['ea', 'Tokyo', 'Malinin skates a 114.81 short-program record'],
-  ['eu', 'Valencia', 'Márquez to retire after Sunday’s race'],
-  ['ea', 'Tokyo', 'Core inflation 2.9%, fastest since July 2025'],
-  ['eu', 'Oslo', 'Norse Atlantic’s main unit files for bankruptcy'],
-  ['eu', 'Belgrade', 'Students pick chemist Saičić for president'],
-  ['eu', 'Madrid', 'Last day of campaigning before Sunday’s vote'],
-  ['na', 'California', 'OpenAI countersues Apple'],
-  ['na', 'Washington', 'Reuters: hackers breached Air Force cloud'],
-  ['af', 'Nairobi', 'Ex-governor Obado jailed 25 years'],
-  ['af', 'Lubero', 'Uganda to pull troops out of Congo town'],
+  ['eu', 'Kyiv', 'Offers a Black Sea ceasefire for grain'],
+  ['eu', 'Valencia', 'Márquez to retire after Sunday'],
+  ['eu', 'Oslo', 'Norse Atlantic files for bankruptcy'],
+  ['eu', 'Belgrade', 'Students pick Saičić for president'],
+  ['eu', 'Madrid', 'Campaign ends before Sunday’s vote'],
   ['eu', 'Paris', 'French Q3 GDP revised to −0.2%'],
-  ['me', 'Gaza', 'Hamas says chief’s son survived a strike', 1],
+  ['eu', 'Nottingham', 'Forest beat Chelsea 3–2'],
+  ['me', 'Hormuz', 'IRGC: a tanker hit its mines', 1],
+  ['me', 'Kuwait', 'Summons Iran’s envoy over strike'],
+  ['me', 'Baghdad', 'Trump backs oil-smuggling curbs'],
+  ['me', 'Gaza', 'Hamas: chief’s son survived strike', 1],
+  ['me', 'Beirut', 'Plan to keep UN peacekeepers'],
+  ['me', 'Makkah', 'Saudi, Turkey, Pakistan set pact terms'],
+  ['me', 'Lusail', 'Antonelli tops Qatar GP practice'],
+  ['af', 'Nairobi', 'Ex-governor Obado jailed 25 years'],
+  ['af', 'Lubero', 'Uganda to pull troops from DRC town'],
+  ['af', 'Plateau', 'Gunmen kill 17 villagers, police say'],
+  ['ea', 'Tokyo', 'Malinin skates a 114.81 world record'],
+  ['ea', 'Tokyo', 'Core inflation 2.9%, a 16-month high'],
   ['ea', 'Seoul', 'Returns six North Koreans found adrift'],
-  ['me', 'Beirut', 'Plan pushed to keep UN peacekeepers'],
-  ['la', 'San José', 'Costa Rica bars UN rapporteur Albanese'],
-  ['sa', 'New Delhi', 'Police free 164 held by a scam ring'],
-  ['oc', 'Melbourne', 'North Melbourne win third AFLW flag'],
-  ['me', 'Lusail', 'Antonelli fastest in Qatar GP practice']
+  ['se', 'Bogor', 'Search for 14 trapped miners ends'],
+  ['sa', 'New Delhi', 'Police free 164 from a scam ring'],
+  ['oc', 'Melbourne', 'North Melbourne’s third AFLW flag'],
+  ['na', 'New York', 'Wall St’s best week since April 2025'],
+  ['na', 'US', 'Black Friday web sales near $13bn'],
+  ['na', 'California', 'OpenAI countersues Apple'],
+  ['na', 'Washington', 'Air Force cloud breach reported'],
+  ['la', 'Brasília', 'Lula names banker finance minister'],
+  ['la', 'San Juan', 'Thousands protest power costs'],
+  ['la', 'San José', 'Costa Rica bars UN’s Albanese']
 ];
 
 // ---------- layout ----------
@@ -321,7 +340,7 @@ document.getElementById('also').innerHTML = also.map((a, i) =>
   `<div class="item"><span class="k" style="background:${col(a[0])}">${14 + i}</span><span class="w">${a[1]}</span><span>${a[2]}</span>${a[3] ? '<span class="c">CLAIM</span>' : ''}</div>`).join('');
 
 // ---------- map: coarse equirectangular outlines, lon -170..180, lat -50..78 ----------
-const P = (lon, lat) => [((lon + 170) / 350 * 288 + 5).toFixed(1), ((78 - lat) / 128 * 136 + 26).toFixed(1)];
+const P = (lon, lat) => [((lon + 170) / 350 * 210 + 5).toFixed(1), ((78 - lat) / 128 * 128 + 30).toFixed(1)];
 const land = [
   [[-168,66],[-140,70],[-95,72],[-80,63],[-60,55],[-66,45],[-81,31],[-81,25],[-97,26],[-97,18],[-87,15],[-83,9],[-78,8],[-90,14],[-105,20],[-115,30],[-124,40],[-125,49],[-135,58],[-152,58],[-165,60]],
   [[-55,60],[-42,60],[-20,70],[-20,78],[-60,78],[-70,76],[-55,70]],
@@ -332,7 +351,7 @@ const land = [
   [[-5,50],[1,51],[-2,56],[-5,58],[-6,55]], [[130,31],[140,35],[142,40],[140,42],[136,36]],
   [[172,-35],[178,-38],[174,-41],[167,-46],[170,-43]], [[95,5],[106,-6],[115,-8],[120,-5],[110,-2],[100,2]], [[44,-14],[50,-15],[47,-25],[44,-22]]
 ];
-const pins = { 1: [60, 21], 2: [121, 31], 3: [175, -41], 4: [31, 50], 5: [40, 64], 6: [14, 53], 7: [-2, 51], 8: [40, -4], 9: [-76, 45], 10: [12, 41], 11: [-99, 19], 12: [32, 0], 13: [54, 29] };
+const pins = { 1: [60, 21], 2: [121, 31], 3: [175, -41], 4: [31, 50], 5: [40, 64], 6: [14, 53], 7: [-2, 51], 8: [40, -4], 9: [-76, 45], 10: [12, 41], 11: [-99, 19], 12: [32, 0], 13: [77, 28.6] };
 const all = [...leads, ...smalls];
 let m = land.map(poly => `<polygon points="${poly.map(p => P(...p).join(',')).join(' ')}" fill="#e3dccb" stroke="#c9bfa8" stroke-width=".6"/>`).join('');
 Object.entries(pins).forEach(([n, ll]) => { const [x, y] = P(...ll); const s = all.find(q => q.n == n);
