@@ -11,15 +11,18 @@ that sums up the world's news of Friday 27 November 2026.
 
 ## What is on the page
 
+- **Seven key numbers** in a strip under the date, and a UTC timeline of the day.
 - **Three leads:** the US disables the Pacific Archer as it runs the Iran blockade; a State Council pledge lifts the
   CSI 300 4.17%; New Zealand's final count leaves the coalition on 65 of 130 seats.
 - **Ten drawn stories:** Russia's 155-drone attack on Ukraine, Putin commissioning the Zircon-armed submarine Perm,
   Germany's €556bn 2027 budget, the UK DWP cyber incident, the Shakahola manslaughter verdict in Mombasa,
   Canada's Supreme Court upholding Bill 21, the FAO–WFP 16 hunger hotspots, Mexico's protest over the DEA tip line,
   Uganda's mRNA Ebola trial and India's cabinet backing a 50% bigger parliament.
-- **Thirty briefs** grouped by region (43 stories across 10 regions in all), a UTC timeline, the day in numbers,
-  a map of the drawn stories, a date check that names what was left out because it happened on another day, and a
-  "how sure" key (official, reported, on record, claim).
+- **Twenty-eight briefs** grouped by region (41 stories across 10 regions in all), a map of the drawn stories, and
+  an editor's check: what was left out because it happened on another day, and how each story is sourced
+  (official, reported, on record, claim).
+
+Type is sized to stay readable when the page is shown at about 300 pixels across.
 
 ## Run
 
@@ -33,7 +36,7 @@ runs write the same bytes with no network.
 ## Redraw the page
 
 `edition.html` holds the layout, the stories and every illustration as SVG. `render.mjs` draws it at 1024×1024 with
-headless Chromium:
+headless Chromium and reports any text that overflows its box:
 
 ```sh
 PLAYWRIGHT_DIR=<dir with node_modules/playwright-core> CHROME=<chromium binary> node render.mjs
