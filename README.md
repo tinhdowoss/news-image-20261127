@@ -17,8 +17,9 @@ that sums up the world's news of Friday 27 November 2026.
   Germany's €556bn 2027 budget, the UK DWP cyber incident, the Shakahola manslaughter verdict in Mombasa,
   Canada's Supreme Court upholding Bill 21, the FAO–WFP 16 hunger hotspots, Mexico's protest over the DEA tip line,
   Uganda's mRNA Ebola trial and India's cabinet backing a 50% bigger parliament.
-- **Thirty briefs** grouped by region (43 stories across 10 regions in all), a UTC timeline, the day in numbers, a map of the drawn stories, a date check that names what
-  was left out because it happened on another day, and a "how sure" key (official, reported, on record, claim).
+- **Thirty briefs** grouped by region (43 stories across 10 regions in all), a UTC timeline, the day in numbers,
+  a map of the drawn stories, a date check that names what was left out because it happened on another day, and a
+  "how sure" key (official, reported, on record, claim).
 
 ## Run
 
@@ -42,7 +43,8 @@ PLAYWRIGHT_DIR=<dir with node_modules/playwright-core> CHROME=<chromium binary> 
 
 Reports of 27 November 2026 from US Central Command, Xinhua, the NZ Electoral Commission, the Ukrainian Air Force,
 the Kremlin, the Bundestag, the DWP, Kenya's High Court, the Supreme Court of Canada, FAO and WFP, the Mexican
-presidency, the Uganda Virus Research Institute, Reuters, AP, BBC, CBC, CNBC, RNZ and Al Jazeera.
+presidency, the Uganda Virus Research Institute, India's Union Cabinet, Adobe, Reuters, AP, BBC, CBC, CNBC, RNZ,
+France 24 and Al Jazeera.
 
 ## License
 
